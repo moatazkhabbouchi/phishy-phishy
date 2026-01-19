@@ -4,6 +4,12 @@ class LinkParser:
     def __init__(self, link: str):
         self.link = link
 
+    def isValidUrl(self) -> bool: 
+        return bool(re.match(
+    r'^(https?://)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}([/?#].*)?$',
+    self.link
+))
+    
     def parseLink(self) -> dict:
         return {
             "length_url": len(self.link),
@@ -20,6 +26,20 @@ class LinkParser:
             "nb_tilde": self.link.count("~"),
             "nb_percent": self.link.count("%"),
             "nb_slash": self.link.count("/"),
+            "nb_star": self.link.count("*"),
+            "nb_colon": self.link.count(":"),
+            "nb_comma": self.link.count(","),
+            "nb_semicolumn": self.link.count(";"),
+            "nb_dollar": self.link.count("$"),
+            "nb_space": self.link.count(" "),
+            "nb_www": self.link.lower().count("www"),
+            "nb_com": self.link.lower().count(".com"),
+            "nb_dslash": self.link.count("//"),
+            "http_in_path": int("http" in self.link.split("//")[-1]),
+            "https_token": int("https" in self.link.split("//")[-1]),
+            "ratio_digits_url": sum(c.isdigit() for c in self.link) / len(self.link) if len(self.link) > 0 else 0,
+            "punycode": int("xn--" in self.link),
+            "port": int(bool(re.search(r":\d{1,5}", self.link))),
         }
     def createInput(self) -> list:
         parsed_data = self.parseLink()
@@ -38,4 +58,18 @@ class LinkParser:
             parsed_data["nb_tilde"],
             parsed_data["nb_percent"],
             parsed_data["nb_slash"],
+            parsed_data["nb_star"],
+            parsed_data["nb_colon"],
+            parsed_data["nb_comma"],
+            parsed_data["nb_semicolumn"],
+            parsed_data["nb_dollar"],
+            parsed_data["nb_space"],
+            parsed_data["nb_www"],
+            parsed_data["nb_com"],
+            parsed_data["nb_dslash"],
+            parsed_data["http_in_path"],
+            parsed_data["https_token"],
+            parsed_data["ratio_digits_url"],
+            parsed_data["punycode"],
+            parsed_data["port"],
         ]
