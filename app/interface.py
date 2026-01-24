@@ -10,7 +10,6 @@ import logging
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s') 
 
-
 st.set_page_config(layout="wide")
 st.title("Phishing Website Detection")
 st.write("This application detects whether a website is phishing or legitimate based on its URL features.")
@@ -27,22 +26,23 @@ with col1:
 if submitted:
     if url:
         logging.info(f"URL submitted for analysis: {url}")
+        parser = LinkParser(url)
+
+        if not parser.isValidUrl():
+            st.error("❌ The URL provided is not valid")
+            logging.warning("Invalid URL format.")
+            st.stop()
+
+        input_features = parser.createInput()
+
         with col1:
+
+            # rand forest
             with st.container(border = True):
                 st.subheader("🌳 Random Forest Prediction:")
-                parser = LinkParser(url)
-
-                if not parser.isValidUrl():
-                    st.error("❌ The URL provided is not valid")
-                    logging.warning("Invalid URL format.")
-                    st.stop()
-
-                input_features = parser.createInput()
 
                 model = pickle.load(open("models/random_forest.pkl", "rb"))
-
                 X = pd.DataFrame([input_features], columns=model.feature_names_in_)
-
                 prediction = model.predict(X)[0]
 
                 with st.spinner("Analyzing the URL..."):
@@ -56,13 +56,13 @@ if submitted:
 
 
                 logging.info(f"Prediction result: {prediction}")
+
+            # xgboost
             with st.container(border = True):
                 st.subheader("⚡XGBoost Prediction:")
 
                 model = pickle.load(open("models/xgboost_model.pkl", "rb"))
-
                 X = pd.DataFrame([input_features], columns=model.feature_names_in_)
-
                 prediction = model.predict(X)[0]
 
                 with st.spinner("Analyzing the URL..."):
@@ -74,6 +74,23 @@ if submitted:
 
                 logging.info(f"Prediction result: {prediction}")
 
+
+            # logistic regression
+            with st.container(border = True):
+                st.subheader("📉 Logistic Regression Prediction:")
+
+                model = pickle.load(open("models/logistic_regression.pkl", "rb"))
+                X = pd.DataFrame([input_features], columns=model.feature_names_in_)
+                prediction = model.predict(X)[0]
+
+                with st.spinner("Analyzing the URL..."):
+                    time.sleep(2)
+                if prediction == 1:
+                    st.error("⚠️ The website is predicted to be a Phishing site.")
+                else:
+                    st.success("✅ The website is predicted to be a Legitimate site.")
+
+                logging.info(f"Prediction result: {prediction}")
 
         with col2:
             with st.container(border = True):
