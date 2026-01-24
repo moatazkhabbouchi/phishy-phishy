@@ -41,7 +41,7 @@ if submitted:
             with st.container(border = True):
                 st.subheader("🌳 Random Forest Prediction:")
 
-                model = pickle.load(open("models/random_forest.pkl", "rb"))
+                model = pickle.load(open("app/models/random_forest.pkl", "rb"))
                 X = pd.DataFrame([input_features], columns=model.feature_names_in_)
                 prediction = model.predict(X)[0]
 
@@ -61,7 +61,7 @@ if submitted:
             with st.container(border = True):
                 st.subheader("⚡XGBoost Prediction:")
 
-                model = pickle.load(open("models/xgboost_model.pkl", "rb"))
+                model = pickle.load(open("app/models/xgboost_model.pkl", "rb"))
                 X = pd.DataFrame([input_features], columns=model.feature_names_in_)
                 prediction = model.predict(X)[0]
 
@@ -79,7 +79,7 @@ if submitted:
             with st.container(border = True):
                 st.subheader("📉 Logistic Regression Prediction:")
 
-                model = pickle.load(open("models/logistic_regression.pkl", "rb"))
+                model = pickle.load(open("app/models/logistic_regression.pkl", "rb"))
                 X = pd.DataFrame([input_features], columns=model.feature_names_in_)
                 prediction = model.predict(X)[0]
 
